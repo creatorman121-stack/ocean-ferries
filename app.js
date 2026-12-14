@@ -82,9 +82,9 @@ function attemptAdminLogin() {
 }
 function postAdminLogin() {
   closeAdminModal();
-  $('roleBadge').textContent = currentRole === 'supervisor' ? '👑 Supervisor' : '💼 Cashier';
+  $('roleBadge').textContent = currentRole === 'supervisor' ? 'Supervisor' : 'Cashier';
   const btn = $('drawerAdminBtn');
-  if(btn) { btn.textContent = '✅ ' + (currentRole === 'supervisor' ? 'Supervisor' : 'Cashier'); btn.classList.add('active-admin'); }
+  if(btn) { btn.textContent = (currentRole === 'supervisor' ? 'Supervisor' : 'Cashier'); btn.classList.add('active-admin'); }
   const logoutBtn = $('drawerLogoutBtn');
   if(logoutBtn) logoutBtn.style.display = 'block';
   addNotif(`Logged in as ${currentRole}`, 'success');
@@ -95,7 +95,7 @@ function logout() {
   currentRole = null;
   $('roleBadge').textContent = '';
   const btn = $('drawerAdminBtn');
-  if(btn) { btn.textContent = '🔐 Admin Mode'; btn.classList.remove('active-admin'); }
+  if(btn) { btn.textContent = 'Admin Mode'; btn.classList.remove('active-admin'); }
   const logoutBtn = $('drawerLogoutBtn');
   if(logoutBtn) logoutBtn.style.display = 'none';
   addNotif('Logged out of admin mode', 'info');
@@ -213,7 +213,7 @@ function buildDashboard() {
   const maxCount = routeKeys.length ? counts[routeKeys[0]] : 1;
   const routeHtml = routeKeys.length
     ? routeKeys.map(k => `<div class="route-row"><span class="route-name">${routeName(k)}</span><div class="route-bar"><div class="route-fill" style="width:${Math.round(counts[k]/maxCount*100)}%"></div></div><span class="route-count">${counts[k]}</span></div>`).join('')
-    : '<div style="font-size:.72rem;color:#8fa3c8;padding:4px 0">No transactions yet today.</div>';
+    : '<div style="font-size:.72rem;color:var(--text2);padding:4px 0">No transactions yet today.</div>';
 
   // Live ticker content
   const nextDeps = getNextDepartures(3);
@@ -247,25 +247,25 @@ function buildDashboard() {
       </div>
     </div>
     <div class="note-card" id="noteCard">
-      <div class="note-head"><span class="note-title">📌 Shift Notes</span><span class="note-edit" onclick="editNote()">✎ Edit</span></div>
+      <div class="note-head"><span class="note-title">Shift Notes</span><span class="note-edit" onclick="editNote()">✎ Edit</span></div>
       ${noteHtml}
     </div>
     <div class="card" style="margin-top:10px">
-      <div class="card-header">📊 Today's Route Activity</div>${routeHtml}
+      <div class="card-header">Today's Route Activity</div>${routeHtml}
     </div>
     <div class="card" style="margin-top:10px">
-      <div class="card-header">📈 Revenue Pulse</div>
+      <div class="card-header">Revenue Pulse</div>
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <div><span style="font-size:1.3rem;font-weight:900;color:#22d3ee">${fmtPHP(todayRev)}</span><span style="font-size:.65rem;color:var(--text3);margin-left:6px">today</span></div>
+        <div><span style="font-size:1.3rem;font-weight:900;color:var(--accent-strong)">${fmtPHP(todayRev)}</span><span style="font-size:.65rem;color:var(--text3);margin-left:6px">today</span></div>
         <div style="font-size:.68rem;color:var(--text2)">${todayTx.length} transactions</div>
       </div>
       <div style="height:6px;background:rgba(255,255,255,.07);border-radius:3px;margin-top:6px;overflow:hidden">
-        <div style="height:100%;width:${Math.min(100,todayRev/50000*100)}%;background:linear-gradient(90deg,#22d3ee,#a855f7);border-radius:3px"></div>
+        <div style="height:100%;width:${Math.min(100,todayRev/50000*100)}%;background:var(--accent);border-radius:3px"></div>
       </div>
     </div>
     <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
-      <button class="accent block" style="flex:1;min-width:140px" onclick="navigate('analytics')">📊 Analytics →</button>
-      <button class="accent block" style="flex:1;min-width:140px" onclick="navigate('calculator')">🧮 Calculator →</button>
+      <button class="accent block" style="flex:1;min-width:140px" onclick="navigate('analytics')">Analytics →</button>
+      <button class="accent block" style="flex:1;min-width:140px" onclick="navigate('calculator')">Calculator →</button>
     </div>
   `;
 }
@@ -294,7 +294,7 @@ function saveNote(t) { try { localStorage.setItem(NOTE_KEY, t); } catch(e) {} }
 function editNote() {
   const card = $('noteCard'); if(!card) return;
   const text = loadNote();
-  card.innerHTML = `<div class="note-head"><span class="note-title">📌 Shift Notes</span></div>
+  card.innerHTML = `<div class="note-head"><span class="note-title">Shift Notes</span></div>
     <textarea class="note-input" id="noteInput" placeholder="Type operational notes here...">${text}</textarea>
     <div class="note-actions"><button class="note-save" onclick="saveNoteEdit()">✓ Save</button><button class="note-cancel" onclick="cancelNoteEdit()">Cancel</button></div>`;
   const inp = $('noteInput'); if(inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
@@ -311,7 +311,7 @@ function cancelNoteEdit() { buildDashboard(); }
 function buildCalculator() {
   $('view-calculator').innerHTML = `
     <div class="card glow">
-      <div class="card-header">🧮 Baggage Calculator</div>
+      <div class="card-header">Baggage Calculator</div>
       <div class="input-group"><label>Route</label>
         <div class="swap-wrap">
           <select id="calcRoute">${CEBU_BAGGAGE_ROUTES.map(k => `<option value="${k}">${routeName(k)}</option>`).join('')}</select>
@@ -331,19 +331,19 @@ function buildCalculator() {
         <div class="allow-row"><span class="allow-label">Free Allowance</span><span class="allow-status">Enter weight above</span></div>
       </div>
       <div class="input-group"><label>Rounding</label><select id="rounding"><option value="exact">Exact</option><option value="floor">Floor E (whole kg)</option></select></div>
-      <button class="primary block" onclick="compute()">💰 Compute Fee</button>
-      <button class="accent block" style="margin-top:6px" onclick="cashierAdjust()">💵 Smart Adjustment</button>
+      <button class="primary block" onclick="compute()">Compute Fee</button>
+      <button class="accent block" style="margin-top:6px" onclick="cashierAdjust()">Smart Adjustment</button>
       <button class="reset-btn" onclick="resetCalc()">↺ Clear / Reset</button>
     </div>
     <div id="resultCard" class="card" style="display:none">
       <div class="result-banner"><div class="result-total" id="totalDisplay"></div><div id="perPaxDisplay" style="color:var(--text2);font-weight:600"></div></div>
       <div class="steps" id="stepsDisplay"></div>
       <div class="change-box" id="changeBox" style="display:none">
-        <div style="font-weight:700;font-size:.75rem;margin-bottom:5px">💵 Change Calculator</div>
+        <div style="font-weight:700;font-size:.75rem;margin-bottom:5px">Change Calculator</div>
         <div class="change-row"><input type="number" id="tenderedInput" placeholder="Amount tendered (₱)" oninput="calcChange()"></div>
         <div class="change-result" id="changeResult"></div>
       </div>
-      <button class="share-fab" id="shareBtn" onclick="shareReceipt()" style="display:none">📤 Share Receipt</button>
+      <button class="share-fab" id="shareBtn" onclick="shareReceipt()" style="display:none">Share Receipt</button>
     </div>
     <div class="receipt" id="receipt"></div>
   `;
@@ -599,11 +599,11 @@ function updateWeightSuggestion() {
 
 // ── Fares View ──
 function buildFares() {
-  $('view-fares').innerHTML = `<div class="card glow"><div class="card-header">💰 Passenger Fares</div>
+  $('view-fares').innerHTML = `<div class="card glow"><div class="card-header">Passenger Fares</div>
     <select id="fareRoute" onchange="renderFareTable()">${CEBU_BAGGAGE_ROUTES.map(r=>`<option value="${r}">${routeName(r)}</option>`).join('')}</select>
     <div id="fareTable" style="margin-top:8px"></div>
     <div class="fare-ref-table" id="fareRefTable"></div>
-  </div><div class="card"><div class="card-header">📦 Slab Rates (per kg)</div><div id="slabDisplay"></div></div>`;
+  </div><div class="card"><div class="card-header">Slab Rates (per kg)</div><div id="slabDisplay"></div></div>`;
   renderFareTable(); renderSlabDisplay();
 }
 function renderFareTable() {
@@ -649,7 +649,7 @@ function filterSchedules() {
 function buildHistory() {
   $('view-history').innerHTML = `
     <div class="card">
-      <div class="card-header" style="justify-content:space-between"><span>📋 Transaction History</span>
+      <div class="card-header" style="justify-content:space-between"><span>Transaction History</span>
         <button class="sm" onclick="exportHistoryCSV()">📤 CSV</button>
       </div>
       <div class="search-bar"><input id="histSearch" placeholder="Search route, date, amount..." oninput="filterHistory()"></div>
@@ -696,7 +696,7 @@ function buildAnalytics() {
 
   $('view-analytics').innerHTML = `
     <div class="card glow">
-      <div class="card-header">📊 Revenue Analytics</div>
+      <div class="card-header">Revenue Analytics</div>
       <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
         <div class="neon-stat" style="flex:1;min-width:120px"><div class="neon-val" style="color:var(--neon-cyan)">${fmtPHP(todayRev)}</div><div class="neon-label">Today</div></div>
         <div class="neon-stat" style="flex:1;min-width:120px"><div class="neon-val" style="color:var(--neon-green)">${fmtPHP(weekRev)}</div><div class="neon-label">This Week</div></div>
@@ -705,11 +705,11 @@ function buildAnalytics() {
       <div class="chart-card"><canvas id="chartRevenue"></canvas></div>
     </div>
     <div class="card">
-      <div class="card-header">🧩 Route Breakdown</div>
+      <div class="card-header">Route Breakdown</div>
       <div class="chart-card"><canvas id="chartRoutes"></canvas></div>
     </div>
     <div class="card">
-      <div class="card-header">⚖️ Weight Distribution</div>
+      <div class="card-header">Weight Distribution</div>
       <div class="chart-card"><canvas id="chartWeight"></canvas></div>
     </div>
     <button class="accent block" onclick="exportAnalyticsCSV()">📤 Export Analytics CSV</button>`;
@@ -829,7 +829,7 @@ function buildAdmin() {
 
   $('view-admin').innerHTML = `
     <div class="card glow">
-      <div class="card-header" style="justify-content:space-between"><span>🛡️ Admin Command Center</span>
+      <div class="card-header" style="justify-content:space-between"><span>Admin Command Center</span>
         <button class="sm danger" onclick="logout()">Logout</button>
       </div>
       <div style="font-size:.8rem;color:var(--text2);margin-bottom:12px">Role: <b style="color:var(--neon-cyan)">${currentRole}</b></div>
@@ -842,7 +842,7 @@ function buildAdmin() {
 
     <!-- System Health Monitor -->
     <div class="card">
-      <div class="card-header">💓 System Health</div>
+      <div class="card-header">System Health</div>
       <div style="margin-bottom:8px">
         <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:4px"><span>Storage</span><span style="color:var(--neon-cyan)">${storageUsed}KB / ${storageMax}KB</span></div>
         <div style="background:var(--border);border-radius:4px;height:8px;overflow:hidden">
@@ -861,7 +861,7 @@ function buildAdmin() {
 
     <!-- Revenue Projections -->
     <div class="card">
-      <div class="card-header">📈 Revenue Projections</div>
+      <div class="card-header">Revenue Projections</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <div class="neon-stat" style="flex:1;min-width:100px"><div class="neon-val" style="color:var(--neon-green);font-size:1rem">${fmtPHP(avgDaily)}</div><div class="neon-label">Avg Daily</div></div>
         <div class="neon-stat" style="flex:1;min-width:100px"><div class="neon-val" style="color:var(--neon-cyan);font-size:1rem">${fmtPHP(monthProj)}</div><div class="neon-label">Month Proj</div></div>
@@ -870,7 +870,7 @@ function buildAdmin() {
 
     <!-- Route Performance Heatmap -->
     <div class="card">
-      <div class="card-header">🗺️ Route Performance (Today)</div>
+      <div class="card-header">Route Performance (Today)</div>
       <div id="routeHeatmap" style="display:flex;flex-direction:column;gap:4px">
         ${CEBU_BAGGAGE_ROUTES.map(k => {
           const rp = routePerf[k]||{count:0,rev:0,kg:0};
@@ -889,7 +889,7 @@ function buildAdmin() {
     ${isSuper ? `
     <!-- Credential Management -->
     <div class="card">
-      <div class="card-header">🔑 Credential Management</div>
+      <div class="card-header">Credential Management</div>
       <div class="input-group"><label>Cashier Username</label><input id="adminCashierU" value="${DB.creds.cashier.u}"></div>
       <div class="input-group"><label>Cashier Password</label><input id="adminCashierP" value="${DB.creds.cashier.p}" type="password"></div>
       <button class="primary block" onclick="saveCreds()">Save Credentials</button>
@@ -899,7 +899,7 @@ function buildAdmin() {
 
     <!-- Bulk Operations -->
     <div class="card">
-      <div class="card-header">⚡ Bulk Operations</div>
+      <div class="card-header">Bulk Operations</div>
       <div class="grid2">
         <button class="accent block" onclick="exportDatabase()">📤 Export JSON</button>
         <button class="accent block" onclick="importDatabasePrompt()">📥 Import JSON</button>
@@ -914,7 +914,7 @@ function buildAdmin() {
 
     <!-- Audit Log -->
     <div class="card">
-      <div class="card-header">📜 Audit Log</div>
+      <div class="card-header">Audit Log</div>
       <div id="auditLog" style="max-height:200px;overflow-y:auto;font-size:.72rem;color:var(--text2)">
         ${buildAuditLog(txs)}
       </div>
@@ -1007,7 +1007,7 @@ function buildFareItems(search) {
     return `<div class="fare-item"><div class="fare-item-route">${routeName(k)}</div>
       <div class="fare-item-prices">${['TC/OA','BC','ST','MI'].map((c,i)=>`<div class="fare-item-cell"><div class="v">${fmtPHP(Number(f[c]||0))}</div><div class="k">${['Tourist','Biz','Student','Minor'][i]}</div></div>`).join('')}</div>
       <button class="fare-calc-btn" onclick="goCalcFromFare('${k}')">Use in Calculator →</button></div>`;
-  }).join('') || '<div style="color:#8fa3c8;font-size:.78rem;padding:10px">No routes found</div>';
+  }).join('') || '<div style="color:var(--text2);font-size:.78rem;padding:10px">No routes found</div>';
 }
 function goCalcFromFare(route) {
   closeFarePanel(); navigate('calculator');
@@ -1095,9 +1095,9 @@ function checkDepartures() {
 
 // ── Dynamic Background (V301) ──
 function updateDynamicBackground() {
-  const h=new Date().getHours(); let bg='#070b19';
-  if(h>=5&&h<8) bg='#1a0f2e'; else if(h>=8&&h<17) bg='#0a1f3a'; else if(h>=17&&h<19) bg='#2e1a0f';
-  document.documentElement.style.setProperty('--bg-base',bg);
+  // V306: background comes from the design tokens (dark/light theme).
+  // The old time-of-day override forced a dark base even in light mode.
+  document.documentElement.style.removeProperty('--bg-base');
 }
 
 // ── Touch Swipe for Drawer (V301) ──
@@ -1200,7 +1200,7 @@ function initApp() {
   renderNotifCenter();
 
   // Welcome notification
-  addNotif('Welcome to Ocean Fast Ferries V301!', 'info');
+  addNotif('Welcome to Ocean Fast Ferries', 'info');
 
   console.log('🚢 Ocean Fast Ferries V301 initialized');
 }
