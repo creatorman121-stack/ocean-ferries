@@ -13,7 +13,7 @@
   var PORTS={
     cebu:[10.2945,123.9056], tagbilaran:[9.6496,123.8547], getafe:[10.1491,124.1586], ormoc:[11.0064,124.6075],
     palompon:[11.0500,124.3840], maasin:[10.1336,124.8440], surigao:[9.7843,125.4888], siquijor:[9.2142,123.5150],
-    dumaguete:[9.3068,123.3054], bacolod:[10.6765,122.9509], iloilo:[10.7202,122.5621], calapan:[13.4117,121.1803], batangas:[13.7565,121.0583]
+    dumaguete:[9.3068,123.3054], bacolod:[10.6765,122.9509], iloilo:[10.7202,122.5621], calapan:[13.4117,121.1803], batangas:[13.7565,121.0583], lazi:[9.1200,123.6300], plaridel:[8.6072,123.7256]
   };
   var ROUTE_WAYPOINTS={
     cebu_dumaguete:['cebu','tagbilaran','dumaguete'], cebu_siquijor:['cebu','tagbilaran','siquijor'], cebu_surigao:['cebu','maasin','surigao'],
