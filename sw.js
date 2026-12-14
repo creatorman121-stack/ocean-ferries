@@ -1,8 +1,8 @@
-/* Ocean Fast Ferries · Baggage Pro V303 — Service Worker */
-const CACHE = 'off-v303-cache';
-const APP_VERSION = 'V303';
+/* Ocean Fast Ferries · Baggage Pro V304 — Service Worker */
+const CACHE = 'off-v304-cache';
+const APP_VERSION = 'V304';
 const BASE = '/ocean-ferries';
-const ASSETS = [BASE+'/', BASE+'/index.html', BASE+'/styles.css', BASE+'/app.js', BASE+'/data.js', BASE+'/utils.js', BASE+'/map.js', BASE+'/manifest.json'];
+const ASSETS = [BASE+'/', BASE+'/index.html', BASE+'/styles.css', BASE+'/app.js', BASE+'/data.js', BASE+'/utils.js', BASE+'/map.js', BASE+'/weather.js', BASE+'/manifest.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
