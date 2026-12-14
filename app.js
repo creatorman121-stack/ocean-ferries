@@ -129,6 +129,7 @@ function buildDrawerMenu() {
     { view:'map',        icon:'🗺️', label:'Live Map' },
     { view:'fares',      icon:'💰', label:'Fares & Slabs' },
     { view:'schedules',  icon:'🕐', label:'Schedules' },
+    { view:'weather',    icon:'🌦️', label:'Weather & Sea' },
     { view:'history',    icon:'📋', label:'History' }
   ];
   if (currentRole) items.push({ view:'admin', icon:'🔐', label:'Admin Panel' });
@@ -168,6 +169,7 @@ function showView(name) {
     case 'history':    buildHistory(); break;
     case 'admin':      buildAdmin(); break;
     case 'map':        buildMap(); break;
+    case 'weather':    buildWeather(); break;
   }
   updateDrawerBadges();
   window.scrollTo(0,0);
