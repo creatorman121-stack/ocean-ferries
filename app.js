@@ -38,7 +38,7 @@ if (DB.darkMode === undefined) DB.darkMode = false;
 const saveDB = () => localStorage.setItem(DB_KEY, JSON.stringify(DB));
 applyConnectingPassengerFares();
 
-let currentRole = null, chatContext = [];
+let currentRole = null;
 let lastReceiptText = '', lastTransaction = null;
 let actionMenuOpen = false;
 let notifications = [];
@@ -92,7 +92,7 @@ function postAdminLogin() {
   buildDrawerMenu();
 }
 function logout() {
-  currentRole = null; chatContext = [];
+  currentRole = null;
   $('roleBadge').textContent = '';
   const btn = $('drawerAdminBtn');
   if(btn) { btn.textContent = '🔐 Admin Mode'; btn.classList.remove('active-admin'); }
@@ -895,19 +895,6 @@ function buildAdmin() {
       <button class="primary block" onclick="saveCreds()">Save Credentials</button>
     </div>
 
-    <!-- AI Settings -->
-    <div class="card">
-      <div class="card-header">🤖 AI Configuration</div>
-      <div class="input-group"><label>Gemini API Key</label><input id="adminApiKey" value="${DB.aiSettings.apiKey||''}" placeholder="Enter Gemini API key"></div>
-      <div class="input-group"><label>Model</label>
-        <select id="adminAiModel">
-          <option value="gemini-2.0-flash" ${(DB.aiSettings.model||'gemini-2.0-flash')==='gemini-2.0-flash'?'selected':''}>Gemini 2.0 Flash</option>
-          <option value="gemini-1.5-flash" ${DB.aiSettings.model==='gemini-1.5-flash'?'selected':''}>Gemini 1.5 Flash</option>
-          <option value="gemini-1.5-pro" ${DB.aiSettings.model==='gemini-1.5-pro'?'selected':''}>Gemini 1.5 Pro</option>
-        </select>
-      </div>
-      <button class="accent block" onclick="saveApiKey()">Save AI Settings</button>
-    </div>
     ` : '<div style="color:var(--text3);font-size:.82rem;padding:8px">Supervisor access required for settings.</div>'}
 
     <!-- Bulk Operations -->
@@ -938,12 +925,6 @@ function saveCreds() {
   const u=$('adminCashierU')?.value?.trim(), p=$('adminCashierP')?.value?.trim();
   if(u) DB.creds.cashier.u=u; if(p) DB.creds.cashier.p=p;
   saveDB(); addNotif('Credentials updated','success'); toast('Credentials saved ✓');
-}
-function saveApiKey() {
-  const k=$('adminApiKey')?.value?.trim();
-  const m=$('adminAiModel')?.value||'gemini-2.0-flash';
-  DB.aiSettings.apiKey=k||''; DB.aiSettings.model=m;
-  saveDB(); addNotif('AI settings updated','success'); toast('API key saved ✓');
 }
 function exportDatabase() {
   const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
@@ -1146,51 +1127,6 @@ document.addEventListener('click',e=>{
   if(btn) haptic(btn.classList.contains('primary')?[18]:[8]);
 },{passive:true});
 
-// ── AI Chat (V301: Gemini-powered) ──
-function toggleChat() {
-  const panel=$('chatPanel');
-  if(!panel)return;
-  panel.classList.toggle('open');
-  if(panel.classList.contains('open')&&$('chatInput'))$('chatInput').focus();
-}
-function sendAIChat() {
-  const input=$('chatInput'); if(!input)return;
-  const msg=input.value.trim(); if(!msg)return;
-  input.value='';
-  const body=$('chatBody');
-  body.innerHTML+=`<div class="chat-bubble user">${msg.replace(/</g,'<')}</div>`;
-  body.innerHTML+=`<div class="loading-dot" id="chatLoading"><span></span><span></span><span></span></div>`;
-  body.scrollTop=body.scrollHeight;
-
-  chatContext.push({role:'user',parts:[{text:msg}]});
-  if(chatContext.length>12) chatContext=chatContext.slice(-12);
-
-  const apiKey=DB.aiSettings?.apiKey;
-  if(!apiKey){
-    setTimeout(()=>{
-      const ld=$('chatLoading');if(ld)ld.remove();
-      body.innerHTML+=`<div class="chat-bubble bot">I need a Gemini API key to respond. Ask your supervisor to add one in Admin panel. For now, I can help with built-in info about Ocean Fast Ferries routes, fares, and schedules.</div>`;
-      body.scrollTop=body.scrollHeight;
-    },500);
-    return;
-  }
-  const model=DB.aiSettings.model||'gemini-2.0-flash';
-  fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,{
-    method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({contents:chatContext,systemInstruction:{parts:[{text:'You are the Ocean Fast Ferries Baggage Pro AI assistant. Help with baggage fees, routes, schedules, fares, and operational questions. Be concise and professional. Routes: Cebu-Tagbilaran, Cebu-Ormoc, Cebu-Getafe, Cebu-Palompon, Cebu-Maasin, Cebu-Dumaguete (via Tagbilaran), Cebu-Surigao (via Maasin), Cebu-Siquijor (via Tagbilaran). Slab rates apply for excess baggage.'}]}})
-  }).then(r=>r.json()).then(data=>{
-    const ld=$('chatLoading');if(ld)ld.remove();
-    const text=data?.candidates?.[0]?.content?.parts?.[0]?.text||'Sorry, I could not generate a response.';
-    body.innerHTML+=`<div class="chat-bubble bot">${text.replace(/</g,'<')}</div>`;
-    chatContext.push({role:'model',parts:[{text}]});
-    body.scrollTop=body.scrollHeight;
-  }).catch(err=>{
-    const ld=$('chatLoading');if(ld)ld.remove();
-    body.innerHTML+=`<div class="chat-bubble bot">Connection error. Please try again.</div>`;
-    body.scrollTop=body.scrollHeight;
-  });
-}
-
 // ── Voice Commands (V301) ──
 function startVoice() {
   if(!('webkitSpeechRecognition' in window)&&!('SpeechRecognition' in window)) return toast('Voice not supported');
@@ -1206,7 +1142,7 @@ function startVoice() {
     const paxMatch=transcript.match(/(\d+)\s*(pax|passengers?|people)/);
     if(paxMatch&&$('pax')){$('pax').value=paxMatch[1];updateAllowBar();haptic([20]);toast('🎤 Passengers set: '+paxMatch[1]);return;}
     if(transcript.includes('compute')||transcript.includes('calculate')){compute();haptic([25]);return;}
-    if($('chatInput')){$('chatInput').value=transcript;sendAIChat();}
+    toast('🎤 Command not recognized. Try a route name, weight, passengers, or "compute".');
   };
   recognition.onerror=()=>toast('Voice recognition failed');
   recognition.start(); toast('🎤 Listening...'); haptic([10]);
