@@ -1,6 +1,6 @@
-/* Ocean Fast Ferries · Baggage Pro V304 — Service Worker */
-const CACHE = 'off-v304-cache';
-const APP_VERSION = 'V304';
+/* Ocean Fast Ferries · Baggage Pro V305 — Service Worker */
+const CACHE = 'off-v305-cache';
+const APP_VERSION = 'V305';
 const BASE = '/ocean-ferries';
 const ASSETS = [BASE+'/', BASE+'/index.html', BASE+'/styles.css', BASE+'/app.js', BASE+'/data.js', BASE+'/utils.js', BASE+'/map.js', BASE+'/weather.js', BASE+'/manifest.json'];
 
