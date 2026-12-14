@@ -10,10 +10,10 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="manifest" href="manifest.json?v=304">
+<link rel="manifest" href="manifest.json?v=305">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛴️</text></svg>">
-<title>Ocean Fast Ferries · V304</title>
-<link rel="stylesheet" href="styles.css?v=304">
+<title>Ocean Fast Ferries · V305</title>
+<link rel="stylesheet" href="styles.css?v=305">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
 </head>
@@ -94,9 +94,9 @@
         <span class="action-item-label">Undo</span>
         <button class="action-item-btn undo">↶</button>
     </div>
-    <div class="action-item" onclick="toggleChat();toggleActionMenu()">
-        <span class="action-item-label">AI Chat</span>
-        <button class="action-item-btn ai">🤖</button>
+    <div class="action-item" onclick="startVoice();toggleActionMenu()">
+        <span class="action-item-label">Voice</span>
+        <button class="action-item-btn voice">🎤</button>
     </div>
     <div class="action-item" onclick="exportHistoryCSV();toggleActionMenu()">
         <span class="action-item-label">Export</span>
@@ -129,18 +129,6 @@
     </div>
 </div>
 
-<!-- Chat Panel -->
-<div class="chat-panel" id="chatPanel">
-    <div class="chat-header"><span>🤖 Genius Assistant · Gemini</span><span style="cursor:pointer" onclick="toggleChat()">✕</span></div>
-    <div class="chat-body" id="chatBody">
-        <div class="chat-bubble bot">Hello! I'm the Ocean Fast Ferries genius AI. Ask me anything about baggage, fares, schedules, connections, or tourist tips.</div>
-    </div>
-    <div class="chat-input-wrapper">
-        <button class="voice-btn" id="voiceBtn" onclick="startVoice()">🎤</button>
-        <input id="chatInput" placeholder="Type here..." onkeypress="if(event.key==='Enter')sendAIChat()">
-        <button class="primary sm" onclick="sendAIChat()" id="sendBtn">Send</button>
-    </div>
-</div>
 
 <!-- Status Badges -->
 <div class="offline-badge" id="offlineBadge">📡 Offline</div>
@@ -152,11 +140,11 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 
 <!-- App Modules -->
-<script src="data.js?v=304"></script>
-<script src="utils.js?v=304"></script>
-<script src="app.js?v=304"></script>
-<script src="map.js?v=304"></script>
-<script src="weather.js?v=304"></script>
+<script src="data.js?v=305"></script>
+<script src="utils.js?v=305"></script>
+<script src="app.js?v=305"></script>
+<script src="map.js?v=305"></script>
+<script src="weather.js?v=305"></script>
 
 <!-- Register Real Service Worker -->
 <script>
