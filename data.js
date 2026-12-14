@@ -3,7 +3,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 const DB_KEY = 'off_baggage_v15';
-const DB_VERSION = 16; // v16: passenger fares updated Dec 2026 (OceanJet 21 Sep 2026 fuel surcharge advisory)
+const DB_VERSION = 17; // v17: added Tagbilaran-Lazi-Plaridel routes (OceanJet revised schedule eff. 1 Dec 2026)
 
 const DEFAULT_DB = {
   slabs: {
@@ -31,7 +31,11 @@ const DEFAULT_DB = {
     batangas_calapan:        { normal:[10,20,25],   fragile:[25,40,60] },
     cebu_dumaguete:          { normal:[25,30,35],   fragile:[40,55,75] },
     cebu_surigao:            { normal:[30,35,40],   fragile:[50,65,85] },
-    cebu_siquijor:           { normal:[20,27.5,32.5], fragile:[35,50,70] }
+    cebu_siquijor:           { normal:[20,27.5,32.5], fragile:[35,50,70] },
+    tagbilaran_lazi:         { normal:[20,27.5,32.5], fragile:[35,50,70] },
+    lazi_tagbilaran:         { normal:[20,27.5,32.5], fragile:[35,50,70] },
+    lazi_plaridel:           { normal:[20,27.5,32.5], fragile:[35,50,70] },
+    plaridel_lazi:           { normal:[20,27.5,32.5], fragile:[35,50,70] }
   },
   freeAllowance: { tourist:10, business:20 },
   paxFares: {
@@ -59,7 +63,11 @@ const DEFAULT_DB = {
     batangas_calapan:        {'TC/OA':720,  'BC':1020, 'ST':576,  'MI':360},
     cebu_dumaguete:          {'TC/OA':2040, 'BC':3130, 'ST':1632, 'MI':1020},
     cebu_surigao:            {'TC/OA':2280, 'BC':3370, 'ST':1824, 'MI':1140},
-    cebu_siquijor:           {'TC/OA':1920, 'BC':2900, 'ST':1536, 'MI':960}
+    cebu_siquijor:           {'TC/OA':1920, 'BC':2900, 'ST':1536, 'MI':960},
+    tagbilaran_lazi:         {'TC/OA':1100, 'BC':1600, 'ST':880,  'MI':550},
+    lazi_tagbilaran:         {'TC/OA':1100, 'BC':1600, 'ST':880,  'MI':550},
+    lazi_plaridel:           {'TC/OA':900,  'BC':1350, 'ST':720,  'MI':450},
+    plaridel_lazi:           {'TC/OA':900,  'BC':1350, 'ST':720,  'MI':450}
   },
   schedules: {
     cebu_tagbilaran: { title:'Cebu to Tagbilaran', travel:'2h', trips:[
@@ -198,6 +206,18 @@ const DEFAULT_DB = {
     cebu_siquijor: { title:'Cebu to Siquijor', travel:'4h 20m', trips:[
       {dep:'6:00AM',vessel:'OJ 388 (via Tagb)',arr:'10:20AM',remarks:'Through Tagbilaran'},
       {dep:'1:00PM',vessel:'OJ 288 (via Tagb)',arr:'5:20PM',remarks:'Afternoon service'}
+    ]},
+    tagbilaran_lazi: { title:'Tagbilaran to Lazi', travel:'2h', trips:[
+      {dep:'8:20AM',vessel:'OceanJet',arr:'10:20AM',remarks:'Connects to Plaridel'}
+    ]},
+    lazi_tagbilaran: { title:'Lazi to Tagbilaran', travel:'2h', trips:[
+      {dep:'2:50PM',vessel:'OceanJet',arr:'4:50PM',remarks:'Connects to Cebu 5:00/5:40PM'}
+    ]},
+    lazi_plaridel: { title:'Lazi to Plaridel', travel:'1h 30m', trips:[
+      {dep:'10:40AM',vessel:'OceanJet',arr:'12:10PM',remarks:''}
+    ]},
+    plaridel_lazi: { title:'Plaridel to Lazi', travel:'1h 30m', trips:[
+      {dep:'1:00PM',vessel:'OceanJet',arr:'2:30PM',remarks:'Connects to Tagbilaran'}
     ]}
   },
   stats: { transactions:0, revenue:0, totalKg:0, topRoute:'', routeCounts:{} },
@@ -234,7 +254,7 @@ const PORTS = {
   ormoc:[11.0064,124.6075], palompon:[11.0500,124.3840], maasin:[10.1336,124.8440],
   surigao:[9.7843,125.4888], siquijor:[9.2142,123.5150], dumaguete:[9.3068,123.3054],
   bacolod:[10.6765,122.9509], iloilo:[10.7202,122.5621], calapan:[13.4117,121.1803],
-  batangas:[13.7565,121.0583]
+  batangas:[13.7565,121.0583], lazi:[9.1200,123.6300], plaridel:[8.6072,123.7256]
 };
 const ROUTE_WAYPOINTS = {
   cebu_dumaguete:['cebu','tagbilaran','dumaguete'],
