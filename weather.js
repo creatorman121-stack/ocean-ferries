@@ -36,12 +36,12 @@ async function buildWeather() {
   const el = document.getElementById('view-weather');
   if (!el) return;
   el.innerHTML = `
-    <div style="padding:16px;max-width:900px;margin:0 auto">
-      <h2 style="margin:4px 0 2px">🌦️ Weather &amp; Sea Conditions</h2>
-      <p style="color:var(--text2);font-size:13px;margin:0 0 14px">Live conditions at every OceanJet port. Tap refresh for the latest.</p>
-      <button onclick="buildWeather(true)" style="background:var(--gradient);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;margin-bottom:14px">🔄 Refresh</button>
-      <div id="weatherGrid"><p style="color:var(--text2)">Loading live weather…</p></div>
-      <p style="color:var(--text3);font-size:11px;margin-top:14px">Weather data: Open-Meteo. Sea state is an estimate from wave height and wind — always follow official OceanJet and Coast Guard advisories for trip cancellations.</p>
+    <div class="wx-page">
+      <h2 class="wx-title">Weather &amp; Sea Conditions</h2>
+      <p class="wx-subtitle">Live conditions at every OceanJet port. Tap refresh for the latest.</p>
+      <button class="primary wx-refresh" onclick="buildWeather(true)">Refresh</button>
+      <div id="weatherGrid"><p class="wx-loading">Loading live weather…</p></div>
+      <p class="wx-note">Weather data: Open-Meteo. Sea state is an estimate from wave height and wind — always follow official OceanJet and Coast Guard advisories for trip cancellations.</p>
     </div>`;
   const grid = document.getElementById('weatherGrid');
   try {
@@ -62,20 +62,22 @@ async function buildWeather() {
       const s = (weatherCache.sea[i] || {}).current || {};
       const [icon, label] = WMO[c.weather_code] || ['🌡️','—'];
       const [dot, seaLabel, color] = seaState(s.wave_height, c.wind_speed_10m);
-      return `<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:14px">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <b>${p[1]}</b><span style="font-size:22px">${icon}</span>
+      return `<div class="wx-card">
+        <div class="wx-card-head">
+          <span class="wx-port">${p[1]}</span><span class="wx-icon">${icon}</span>
         </div>
-        <div style="font-size:26px;font-weight:800">${c.temperature_2m != null ? Math.round(c.temperature_2m) + '°C' : '—'}</div>
-        <div style="color:var(--text2);font-size:13px">${label}</div>
-        <div style="font-size:13px;margin-top:8px">💨 Wind ${c.wind_speed_10m != null ? Math.round(c.wind_speed_10m) : '—'} km/h${c.wind_gusts_10m ? ` (gusts ${Math.round(c.wind_gusts_10m)})` : ''}</div>
-        <div style="font-size:13px">🌊 Waves ${s.wave_height != null ? s.wave_height.toFixed(1) + ' m' : '—'}${s.wave_period ? ` · ${s.wave_period.toFixed(0)}s period` : ''}</div>
-        <div style="font-size:13px;font-weight:700;color:${color};margin-top:6px">${dot} ${seaLabel}</div>
+        <div class="wx-temp">${c.temperature_2m != null ? Math.round(c.temperature_2m) + '°C' : '—'}</div>
+        <div class="wx-cond">${label}</div>
+        <div class="wx-meta">
+          <div>Wind ${c.wind_speed_10m != null ? Math.round(c.wind_speed_10m) : '—'} km/h${c.wind_gusts_10m ? ` (gusts ${Math.round(c.wind_gusts_10m)})` : ''}</div>
+          <div>Waves ${s.wave_height != null ? s.wave_height.toFixed(1) + ' m' : '—'}${s.wave_period ? ` · ${s.wave_period.toFixed(0)}s period` : ''}</div>
+        </div>
+        <div class="wx-sea" style="color:${color}">${dot} ${seaLabel}</div>
       </div>`;
     }).join('');
-    grid.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px">${cards}</div>
-      <p style="color:var(--text3);font-size:12px;margin-top:10px">Updated ${new Date(weatherCacheAt).toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'})}</p>`;
+    grid.innerHTML = `<div class="wx-grid">${cards}</div>
+      <p class="wx-updated">Updated ${new Date(weatherCacheAt).toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'})}</p>`;
   } catch (e) {
-    grid.innerHTML = `<p style="color:var(--neon-amber)">⚠️ Couldn't load live weather. Check your internet connection and tap Refresh.</p>`;
+    grid.innerHTML = `<p class="wx-error">Couldn't load live weather. Check your internet connection and tap Refresh.</p>`;
   }
 }
