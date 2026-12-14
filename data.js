@@ -3,7 +3,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 const DB_KEY = 'off_baggage_v15';
-const DB_VERSION = 15;
+const DB_VERSION = 16; // v16: passenger fares updated Dec 2026 (OceanJet 21 Sep 2026 fuel surcharge advisory)
 
 const DEFAULT_DB = {
   slabs: {
@@ -35,16 +35,16 @@ const DEFAULT_DB = {
   },
   freeAllowance: { tourist:10, business:20 },
   paxFares: {
-    cebu_tagbilaran:         {'TC/OA':920,  'BC':1450, 'ST':736,  'MI':460},
-    tagbilaran_cebu:         {'TC/OA':920,  'BC':1450, 'ST':736,  'MI':460},
-    tagbilaran_siquijor:     {'TC/OA':950,  'BC':1450, 'ST':760,  'MI':475},
-    siquijor_tagbilaran:     {'TC/OA':950,  'BC':1450, 'ST':760,  'MI':475},
+    cebu_tagbilaran:         {'TC/OA':960,  'BC':1450, 'ST':768,  'MI':480},
+    tagbilaran_cebu:         {'TC/OA':960,  'BC':1450, 'ST':768,  'MI':480},
+    tagbilaran_siquijor:     {'TC/OA':960,  'BC':1450, 'ST':768,  'MI':480},
+    siquijor_tagbilaran:     {'TC/OA':960,  'BC':1450, 'ST':768,  'MI':480},
     tagbilaran_dumaguete:    {'TC/OA':1080, 'BC':1680, 'ST':864,  'MI':540},
     dumaguete_tagbilaran:    {'TC/OA':1080, 'BC':1680, 'ST':864,  'MI':540},
     dumaguete_siquijor:      {'TC/OA':420,  'BC':700,  'ST':336,  'MI':210},
     siquijor_dumaguete:      {'TC/OA':420,  'BC':700,  'ST':336,  'MI':210},
-    iloilo_bacolod:          {'TC/OA':700,  'BC':1000, 'ST':570,  'MI':350},
-    bacolod_iloilo:          {'TC/OA':700,  'BC':1000, 'ST':570,  'MI':350},
+    iloilo_bacolod:          {'TC/OA':660,  'BC':960,  'ST':578,  'MI':455},
+    bacolod_iloilo:          {'TC/OA':660,  'BC':960,  'ST':578,  'MI':455},
     cebu_getafe:             {'TC/OA':540,  'BC':960,  'ST':432,  'MI':270},
     getafe_cebu:             {'TC/OA':540,  'BC':960,  'ST':432,  'MI':270},
     cebu_ormoc:              {'TC/OA':1320, 'BC':1920, 'ST':1056, 'MI':660},
@@ -55,11 +55,11 @@ const DEFAULT_DB = {
     maasin_cebu:             {'TC/OA':1320, 'BC':1920, 'ST':1056, 'MI':660},
     maasin_surigao:          {'TC/OA':960,  'BC':1450, 'ST':768,  'MI':480},
     surigao_maasin:          {'TC/OA':960,  'BC':1450, 'ST':768,  'MI':480},
-    calapan_batangas:        {'TC/OA':600,  'BC':850,  'ST':480,  'MI':300},
-    batangas_calapan:        {'TC/OA':600,  'BC':850,  'ST':480,  'MI':300},
-    cebu_dumaguete:          {'TC/OA':2000, 'BC':3130, 'ST':1600, 'MI':1000},
+    calapan_batangas:        {'TC/OA':720,  'BC':1020, 'ST':576,  'MI':360},
+    batangas_calapan:        {'TC/OA':720,  'BC':1020, 'ST':576,  'MI':360},
+    cebu_dumaguete:          {'TC/OA':2040, 'BC':3130, 'ST':1632, 'MI':1020},
     cebu_surigao:            {'TC/OA':2280, 'BC':3370, 'ST':1824, 'MI':1140},
-    cebu_siquijor:           {'TC/OA':1870, 'BC':2900, 'ST':1496, 'MI':935}
+    cebu_siquijor:           {'TC/OA':1920, 'BC':2900, 'ST':1536, 'MI':960}
   },
   schedules: {
     cebu_tagbilaran: { title:'Cebu to Tagbilaran', travel:'2h', trips:[
